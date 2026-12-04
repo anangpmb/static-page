@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - App Locker</title>
+    <style>
+        :root {
+            --bg-color: #FAFAFC;
+            --text-color: #1C1B1F;
+            --secondary-text: #49454F;
+            --card-bg: #FFFFFF;
+            --border-color: #E0E0E0;
+            --accent-color: #6750A4;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121214;
+                --text-color: #E6E1E5;
+                --secondary-text: #CAC4D0;
+                --card-bg: #1E1E22;
+                --border-color: #2D2D32;
+                --accent-color: #D0BCFF;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .last-updated {
+            font-size: 13px;
+            color: var(--secondary-text);
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        p, li {
+            font-size: 15px;
+            color: var(--secondary-text);
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--text-color);
+        }
+
+        .contact-box {
+            background-color: var(--bg-color);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <div class="last-updated">Last updated: March 30, 2026</div>
+
+        <p>This Privacy Policy describes how <strong>App Locker</strong> ("we", "us", or "our") protects your privacy when you use our mobile application. App Locker is designed with privacy and security at its core. All security features operate locally on your device.</p>
+
+        <h2>1. Information Collection and Storage</h2>
+        <p>App Locker does <strong>not</strong> collect, transmit, or store any personal data or usage analytics on external servers.</p>
+        <ul>
+            <li><strong>PIN / Pattern Data:</strong> Your security credentials (PIN or Lock Pattern) are stored strictly on your local device. Credentials are cryptographically hashed using SHA-256 with salt prior to storage. They are never sent over the network.</li>
+            <li><strong>Security Questions:</strong> Security answers configured for credential recovery are saved locally on your device inside encrypted application preferences.</li>
+            <li><strong>Installed Application List:</strong> The app queries the list of installed applications on your device solely to display your installed apps and allow you to configure which applications to lock. This data remains on your device.</li>
+        </ul>
+
+        <h2>2. Android Permissions Used and Their Purpose</h2>
+        <p>To function properly as an application locker, App Locker requests specific Android permissions:</p>
+        <ul>
+            <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Used exclusively to detect when a user launches or switches to a protected application, allowing App Locker to display the lock screen overlay in real-time.</li>
+            <li><strong>System Alert Window (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Used exclusively to display the lock screen overlay over protected applications.</li>
+            <li><strong>Query All Packages (<code>QUERY_ALL_PACKAGES</code>):</strong> Used to retrieve the list of installed applications on your device so you can select which apps to lock.</li>
+            <li><strong>Receive Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used to restart background protection automatically when your device finishes booting.</li>
+            <li><strong>Post Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used to display an active foreground service notification informing you that protection service is running.</li>
+        </ul>
+
+        <h2>3. Third-Party Services and Data Sharing</h2>
+        <p>App Locker does not integrate any third-party tracking, advertising SDKs, or analytics services. We do not sell, trade, or share any of your device information with third parties.</p>
+
+        <h2>4. Data Security</h2>
+        <p>We implement industry-standard local security measures to safeguard your credentials. All app preferences and lock state data are stored within the application's private sandbox directory, inaccessible to other non-root applications.</p>
+
+        <h2>5. Children's Privacy</h2>
+        <p>App Locker does not knowingly collect or solicit any personal information from children under the age of 13. Since no personal data is gathered or transmitted, the app is safe for general audiences.</p>
+
+        <h2>6. Changes to This Privacy Policy</h2>
+        <p>We may update our Privacy Policy from time to time. Any changes will be effective immediately upon updating this file within the application.</p>
+
+        <h2>7. Contact Us</h2>
+        <p>If you have any questions or suggestions regarding this Privacy Policy, please contact us at:</p>
+        <div class="contact-box">
+            <strong>App Locker Support</strong><br>
+            Email: support@applocker.local
+        </div>
+    </div>
+</body>
+</html>

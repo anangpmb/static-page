@@ -1,0 +1,20 @@
+{
+  "name": "Boy-Boyan · Sampai Maghrib",
+  "short_name": "Boy-Boyan",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2dfbf",
+  "theme_color": "#f2dfbf",
+  "icons": [
+    {
+      "src": "assets/icons/game-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/game-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

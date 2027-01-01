@@ -731,6 +731,7 @@ select {
 }
 #hud {
   position: absolute;
+  z-index: 3;
   inset: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -746,11 +747,15 @@ select {
     display: block;
     pointer-events: none;
   }
-  .touch-stick, .touch-extra button, .touch-opening {
+  .touch-move, .touch-look, .touch-extra button, .touch-opening, .touch-eye {
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
     pointer-events: auto;
+  }
+  .touch-look { position: absolute; inset: 0 0 0 45%; }
+  .touch-move { position: absolute; z-index: 1; left: 0; bottom: 0; width: 45%; height: 60%; }
+  .touch-stick, .touch-extra button, .touch-opening, .touch-eye {
     color: #fff8e6;
     text-shadow: 0 1px 3px #182f29;
     border: 1px solid #fff1d899;
@@ -759,10 +764,13 @@ select {
   }
   .touch-stick {
     position: absolute;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    left: var(--base-x, 68px);
+    top: var(--base-y, calc(100% - 68px));
+    transform: translate(-50%, -50%);
     width: clamp(78px, 21vw, 112px);
     aspect-ratio: 1;
     border-radius: 50%;
+    pointer-events: none;
   }
   .touch-stick span {
     position: absolute;
@@ -780,23 +788,26 @@ select {
     font-weight: 700;
     pointer-events: none;
   }
-  .touch-move { left: max(12px, env(safe-area-inset-left)); }
-  .touch-camera { left: calc(max(12px, env(safe-area-inset-left)) + clamp(88px, 23vw, 122px)); }
+  .touch-lock { position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); font-size: 21px; opacity: 0; }
+  .touch-active .touch-lock, .auto-sprint .touch-lock { opacity: 1; }
+  .auto-sprint .touch-lock { filter: drop-shadow(0 0 5px #fff1a2); }
   .touch-extra {
     position: absolute;
+    z-index: 2;
     bottom: calc(max(16px, env(safe-area-inset-bottom)) + clamp(84px, 22vw, 118px));
     left: max(12px, env(safe-area-inset-left));
     display: flex;
     gap: 6px;
   }
-  .touch-extra button, .touch-opening {
+  .touch-extra button, .touch-opening, .touch-eye {
     min-width: 52px;
     min-height: 48px;
     border-radius: 24px;
     font-weight: 750;
   }
+  .touch-eye { position: absolute; z-index: 2; right: max(16px, env(safe-area-inset-right)); top: 20%; width: 52px; height: 52px; border-radius: 50%; font-size: 26px; }
   .touch-opening { display: none; }
-  .opening-controls .touch-camera, .opening-controls .touch-extra { display: none; }
+  .opening-controls .touch-look, .opening-controls .touch-extra, .opening-controls .touch-eye, .opening-controls .touch-lock { display: none; }
   .opening-controls .touch-opening {
     display: block;
     position: absolute;

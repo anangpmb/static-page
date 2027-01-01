@@ -737,6 +737,87 @@ select {
   grid-template-rows: repeat(2, 1fr);
   pointer-events: none;
 }
+#touch-controls { display: none; }
+@media (pointer: coarse) {
+  #touch-controls:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+  }
+  .touch-stick, .touch-extra button, .touch-opening {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: auto;
+    color: #fff8e6;
+    text-shadow: 0 1px 3px #182f29;
+    border: 1px solid #fff1d899;
+    background: #203a30a8;
+    box-shadow: 0 2px 6px #172b2555;
+  }
+  .touch-stick {
+    position: absolute;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: clamp(78px, 21vw, 112px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .touch-stick span {
+    position: absolute;
+    inset: 29%;
+    border-radius: 50%;
+    background: #fff0c2a8;
+    transform: translate(var(--stick-x, 0), var(--stick-y, 0));
+    pointer-events: none;
+  }
+  .touch-stick small {
+    position: absolute;
+    inset: auto 0 5px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .touch-move { left: max(12px, env(safe-area-inset-left)); }
+  .touch-camera { left: calc(max(12px, env(safe-area-inset-left)) + clamp(88px, 23vw, 122px)); }
+  .touch-extra {
+    position: absolute;
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + clamp(84px, 22vw, 118px));
+    left: max(12px, env(safe-area-inset-left));
+    display: flex;
+    gap: 6px;
+  }
+  .touch-extra button, .touch-opening {
+    min-width: 52px;
+    min-height: 48px;
+    border-radius: 24px;
+    font-weight: 750;
+  }
+  .touch-opening { display: none; }
+  .opening-controls .touch-camera, .opening-controls .touch-extra { display: none; }
+  .opening-controls .touch-opening {
+    display: block;
+    position: absolute;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: #7c4b2fd9;
+  }
+  .action-key { display: none; }
+  body[data-page='play'] #opening {
+    bottom: auto;
+    top: 8px;
+    min-width: min(320px, 75vw);
+    padding: 8px 12px;
+    pointer-events: none;
+  }
+  body[data-page='play'] #opening h2 { font-size: 18px; }
+  body[data-page='play'] #opening p { font-size: 12px; }
+}
 .stage-countdown {
   position: absolute;
   top: 9px;

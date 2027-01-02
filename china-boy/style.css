@@ -1729,6 +1729,47 @@ body[data-page="lobby"] .sheet-top { margin-bottom: 2px; }
 }
 
 .lobby-bindings small { font: inherit; }
+
+/* Desktop menu screens use the available width before requiring vertical space. */
+@media (min-width: 801px) {
+  body[data-page='title'] main {
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  body[data-page='title'] #stage { min-height: 0; }
+  body:is([data-page='setup'], [data-page='lobby'], [data-page='help']) #overlay {
+    padding: clamp(8px, 2vh, 20px);
+  }
+  body:is([data-page='setup'], [data-page='lobby'], [data-page='help']) .sheet {
+    width: min(1000px, 100%);
+    padding: clamp(12px, 2.4vh, 24px);
+  }
+  body:is([data-page='setup'], [data-page='lobby'], [data-page='help']) .sheet-top {
+    margin-bottom: clamp(5px, 1vh, 10px);
+  }
+  body:is([data-page='setup'], [data-page='lobby'], [data-page='help']) .sheet h2 {
+    font-size: clamp(27px, 5vh, 40px);
+  }
+  body:is([data-page='setup'], [data-page='lobby'], [data-page='help']) .sheet .row.end {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  body[data-page='setup'] .settings { margin-top: 9px; }
+  body[data-page='setup'] .mode-card { padding: 8px 12px; }
+  body[data-page='help'] .guide-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page='help'] .guide-gallery img {
+    height: clamp(90px, 21vh, 180px);
+    aspect-ratio: auto;
+  }
+  body[data-page='help'] .guide-gallery figcaption { padding: 6px 9px; }
+  body[data-page='help'] .sheet p { margin: 6px 0 8px; }
+  .guide-controls { margin-top: 0; }
+  .guide-controls .control-bindings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-items { grid-template-columns: 1fr; }
+  .catalog-items ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .catalog-items li { padding: 5px 0; }
+}
+
 @media (min-width: 801px) and (max-height: 800px) {
   body[data-page="lobby"] #overlay { padding-block: 10px; }
   body[data-page="lobby"] .sheet { padding-block: 12px; }
@@ -1741,4 +1782,21 @@ body[data-page="lobby"] .sheet-top { margin-bottom: 2px; }
   .seat-ready { min-height: 32px; margin-bottom: 6px; }
   .lobby-bindings { margin-top: 8px; }
   body[data-page="lobby"] .row.end { margin-top: 6px; padding-top: 7px; }
+}
+
+@media (min-width: 801px) and (max-height: 650px) {
+  body[data-page='title'] main { --menu-edge: 14px; }
+  .title-inner { padding: 18px clamp(18px, 3vw, 42px); }
+  .title-inner h1 { font-size: clamp(42px, min(7vw, 12vh), 72px); }
+  .subtitle { margin-top: 10px; font-size: clamp(19px, 3.5vh, 26px); }
+  .intro { margin: 10px 0; font-size: 15px; }
+  .actions { gap: 7px; }
+  .actions .primary, .actions .secondary { min-height: 42px; padding-block: 6px; }
+  body[data-page='lobby'] .seat-stage .kid-portrait { height: clamp(45px, 10vh, 65px); }
+  body[data-page='lobby'] .seat-fields label span { font-size: 10px; }
+  body[data-page='lobby'] .seat-fields select { min-height: 22px; padding-block: 0; }
+  body[data-page='help'] .guide-gallery img { height: clamp(80px, 17vh, 110px); }
+  body[data-page='help'] .sheet { font-size: 14px; }
+  body[data-page='help'] .control-icon { --pad-size: 1.5em; }
+  body[data-page='help'] .control-bindings { gap: 3px 8px; margin-bottom: 6px; }
 }
